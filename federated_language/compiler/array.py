@@ -13,7 +13,7 @@
 # limitations under the License.
 """Utilities for working with arrays."""
 
-from typing import Any, Optional, Union
+from typing import Any, Optional, Union, cast
 
 from federated_language.proto import array_pb2
 from federated_language.types import array_shape
@@ -118,7 +118,7 @@ def from_proto(array_pb: array_pb2.Array) -> Array:
     value = np.array(value, dtype).reshape(shape)
   else:
     (value,) = value
-    value = dtype(value)
+    value = dtype(cast(Any, value))
 
   return value
 
