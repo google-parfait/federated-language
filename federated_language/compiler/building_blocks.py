@@ -1328,7 +1328,7 @@ class Literal(ComputationBuildingBlock):
     ):
       return np.array_equal(self._value, other._value)
     else:
-      return self._value == other._value
+      return self._value == other._value  # pyrefly: ignore[bad-return]
 
   def __hash__(self):
     if self._hash is None:
