@@ -73,7 +73,7 @@ class TestMaterializableValueReference(
         return list(self._value) == list(other._value)
       return False
     else:
-      return self._value == other._value
+      return self._value == other._value  # pyrefly: ignore[bad-return]
 
 
 class TestSerializable(serializable.Serializable):
